@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#171b24"><meta name="application-name" content="فال حافظ شب یلدا"><meta name="description" content="فال حافظ شب یلدا؛ نیت کن و فال بگیر">
+<title>فال حافظ | شب یلدا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#171b24;--panel:#202631;--gold:#e8c77b;--cream:#f5e9cc;--muted:#b9b2a2;--red:#9f3442;--green:#426b54}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -10%,#495044 0,#252d2d 27%,#171b24 65%);overflow-x:hidden}
+body:before,body:after{content:'✦';position:fixed;color:#d9b96e55;font-size:22px;pointer-events:none}body:before{top:13%;right:8%}body:after{bottom:18%;left:9%}
+.wrap{width:min(100%,520px);margin:auto;padding:20px 17px 38px;position:relative}.top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:12px}.brand{letter-spacing:.4px}.badge{border:1px solid #d7b96866;border-radius:30px;padding:6px 11px;background:#ffffff08}
+.hero{text-align:center;padding:28px 8px 20px}.moon{font-size:35px;filter:drop-shadow(0 0 15px #f5d78a66)}h1{font-size:31px;margin:5px 0 0;color:#f4d995;font-weight:800;text-shadow:0 3px 20px #0008}.subtitle{font-size:13px;color:#d1c5a8;margin-top:5px}
+.decor{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 18px}.decor span{font-size:30px;filter:drop-shadow(0 5px 8px #0008)}.line{height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.panel{background:linear-gradient(145deg,#28312fef,#1e252aef);border:1px solid #c9a95b55;border-radius:23px;padding:20px 17px;box-shadow:0 18px 55px #0006,inset 0 1px #ffffff0d}
+.intro{text-align:center;font-size:14px;line-height:2;color:#e2d7bd}.prompt{display:block;text-align:center;color:var(--gold);font-size:13px;margin:17px 0 9px}.wish{width:100%;height:46px;border:1px solid #bca15b66;border-radius:13px;background:#11182088;color:white;padding:0 14px;font:inherit;text-align:center;outline:none}.wish::placeholder{color:#aaa18f}.btn{width:100%;border:0;border-radius:14px;padding:13px 14px;font:700 15px Vazirmatn;cursor:pointer;transition:.2s}.primary{margin-top:13px;color:#2b2418;background:linear-gradient(135deg,#f4dda0,#c99d4e);box-shadow:0 7px 20px #c99d4e33}.primary:active{transform:scale(.98)}.secondary{margin-top:10px;color:#e8d9b7;background:#ffffff0b;border:1px solid #d9bd7655;font-size:13px;padding:10px}
+.note{text-align:center;color:#a9a18e;font-size:11px;line-height:1.9;margin:14px 8px 0}
+#result{display:none;margin-top:18px}.result-head{text-align:center;color:var(--gold);font-size:14px;margin-bottom:13px}.poem-title{text-align:center;color:#f1d68f;font-size:14px;margin-bottom:14px}/* دیوان بازشونده */
+.book-scene{perspective:1400px;margin:10px -2px 16px;padding:9px 0 15px;}
+.book-open{position:relative;transform-style:preserve-3d;filter:drop-shadow(0 18px 18px #0008);animation:bookReveal 1.15s cubic-bezier(.2,.75,.2,1) both;}
+.book-open:before{content:"";position:absolute;inset:0 50% 0 0;background:linear-gradient(90deg,#8d6335,#d8b77b 12%,#f4e6c9 25%,#e9d6b0 92%,#a17a48);border-radius:5px 0 0 5px;box-shadow:inset -9px 0 13px #5b3b2455;}
+.book-open:after{content:"";position:absolute;inset:0 0 0 50%;background:linear-gradient(90deg,#9b7749,#f4e8cf 9%,#f8efdD 78%,#b58b55);border-radius:0 5px 5px 0;box-shadow:inset 8px 0 13px #5b3b2433;}
+.verses{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:0;background:transparent;color:#433729;border-radius:4px;padding:19px 10px 20px;line-height:2.05;text-align:center;font-size:14px;box-shadow:inset 0 0 0 1px #a9875555;min-height:180px;}
+.verses:before{content:"";position:absolute;z-index:2;top:0;bottom:0;left:50%;width:17px;transform:translateX(-50%);background:linear-gradient(90deg,#8d683e55,#fff4dcaa 45%,#6d4b2b44);pointer-events:none;}
+.couplet{position:relative;margin:0 0 12px;padding:0 7px;break-inside:avoid}.couplet:last-child{margin-bottom:0}.misra{display:block}.divider{width:35px;height:1px;background:#bca16b;margin:9px auto;grid-column:1/-1}
+@keyframes bookReveal{0%{opacity:0;transform:rotateX(13deg) rotateY(-24deg) scale(.86);transform-origin:center bottom}55%{opacity:1;transform:rotateX(-2deg) rotateY(5deg) scale(1.015)}100%{opacity:1;transform:rotateX(0) rotateY(0) scale(1)}}
+@media(max-width:390px){.verses{font-size:12px;padding:15px 5px}.couplet{padding:0 4px}}
+@media(prefers-reduced-motion:reduce){.book-open{animation:none}}.meaning{margin-top:13px;border:1px solid #d4b96b55;background:#ffffff08;border-radius:15px;padding:14px;line-height:2;font-size:13px;color:#e8dfca}.meaning strong{color:var(--gold);display:block;margin-bottom:4px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.actions .btn{margin:0;font-size:12px;padding:11px 5px}.foot{text-align:center;font-size:10px;color:#8e9188;margin:22px 0 0;line-height:2}.foot a{color:#d9bd76;text-decoration:none}
+.loading{opacity:.8;font-size:12px;text-align:center;margin-top:12px;display:none}.error{color:#ffb7a9;text-align:center;font-size:12px;margin-top:10px;line-height:1.8}
+@media(min-height:780px){.hero{padding-top:42px;padding-bottom:27px}.decor{margin:18px 0 23px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><span class="brand">🍉 آیین کهن ایرانی</span><span class="badge">ویژه شب یلدا ✨</span></header>
+<section class="hero"><div class="moon">☾</div><h1>فال حافظ</h1><div class="subtitle">به رسم زیبای شب یلدا</div><div class="decor"><i class="line"></i><span>🍎</span><span>📜</span><span>🍉</span><i class="line"></i></div></section>
+<section class="panel" id="startPanel"><div class="intro">چشم‌هایت را ببند، دلت را آرام کن و نیتت را در دل بگذران…<br>حالا با یاد خواجه شیراز، فال خودت را بگیر.</div><label class="prompt" for="wish">اگر دوست داری، نیتت را کوتاه بنویس</label><input id="wish" class="wish" maxlength="100" placeholder="نیت من… (اختیاری)" autocomplete="off"><button class="btn primary" id="getBtn" onclick="getFortune()">🌙 نیت کردم؛ فال بگیر</button><div class="loading" id="loading">در حال گشودن دیوان حافظ…</div><div class="error" id="error"></div><div class="note">فال، الهام و سرگرمی ادبی است؛ تصمیم‌های مهم زندگی را با اندیشه و آگاهی بگیر.</div></section>
+<section id="result" class="panel"><div class="result-head">✧ فال تو از دیوان خواجه شیراز ✧</div><div class="poem-title" id="poemTitle"></div><div class="book-scene"><div class="book-open"><div class="verses" id="verses"></div></div></div><div class="meaning"><strong>🌟 برداشت فال؛ یک پیام از دل غزل</strong><span id="meaningText"></span></div><div class="actions"><button class="btn secondary" onclick="shareFortune()">↗ اشتراک‌گذاری فال</button><button class="btn secondary" onclick="getFortune()">↻ فال دوباره</button></div></section>
+<footer class="foot">🍂 شب یلدایتان پر از مهر، لبخند و روشنایی باد 🍂<br>متن غزل‌ها: <a href="https://ganjoor.net/hafez" target="_blank" rel="noopener">گنجور</a> · برداشت فال به زبان ساده</footer>
+</main>
+<script>
+const BASE='https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/';
+const CAT_URL=BASE+'poets/hafez/ghazal/_cat.json';
+let poems=[],lastFortune=null,used=JSON.parse(localStorage.getItem('yalda_used_poems')||'[]');
+const $=id=>document.getElementById(id);
+function setLoading(on){$('loading').style.display=on?'block':'none';$('getBtn').disabled=on;$('getBtn').style.opacity=on?'.6':'1'}
+async function loadPoems(){if(poems.length)return poems;let cached=localStorage.getItem('yalda_hafez_index');if(cached){try{poems=JSON.parse(cached);return poems}catch(e){}}
+ const res=await fetch(CAT_URL,{cache:'force-cache'});if(!res.ok)throw new Error('فهرست دیوان دریافت نشد');const data=await res.json();poems=data.Poems||[];if(!poems.length)throw new Error('غزلی در فهرست پیدا نشد');localStorage.setItem('yalda_hafez_index',JSON.stringify(poems));return poems}
+function clean(s){return String(s||'').replace(/[<>]/g,'')}
+function pickPoem(){let pool=poems.filter(p=>!used.includes(p.Id));if(!pool.length){used=[];pool=poems}const p=pool[Math.floor(Math.random()*pool.length)];used.push(p.Id);localStorage.setItem('yalda_used_poems',JSON.stringify(used));return p}
+function createMysticReading(number, poem, verses){
+ const text=(verses.map(v=>v.Text||'').join(' ')+' '+(poem.Title||'')).replace(/\s+/g,' ');
+ const themes=[
+  {keys:['صبر','انتظار','صبح','سحر','شب'],head:'گره‌ای که با عجله باز نمی‌شود',body:'انگار چیزی که دنبالش هستی پشت یک درِ بسته مانده؛ اما کلیدش زور زدن نیست، کمی صبر و یک تصمیم درست است. این فال می‌گوید خبر یا فرصتی در راه است، ولی درست وقتی پیدایش می‌شود که دست از شتاب برداری.'},
+  {keys:['یار','عشق','دل','دوست','وصال'],head:'یک دل، دو راه؛ انتخاب با توست',body:'کسی یا چیزی هنوز گوشه‌ای از دلت را نگه داشته. نشانه‌ای کوچک ممکن است تکلیف یک رابطه یا خواسته را روشن کند. فقط حواست باشد دلتنگی را با نشانهٔ قطعی اشتباه نگیری؛ حرفی را که باید، روشن و بی‌پرده بزن.'},
+  {keys:['سفر','راه','منزل','کاروان','ره'],head:'راهی که از دور پیدا نیست',body:'جلوی پایت راهی تازه باز می‌شود؛ شاید اولش نامعلوم یا حتی کمی ترسناک باشد. یک پیشنهاد، جابه‌جایی یا آشنایی می‌تواند مسیرت را عوض کند. قدم اول را حساب‌شده بردار؛ لازم نیست از همین حالا تمام راه را بدانی.'},
+  {keys:['غم','اشک','درد','بلا','رنج'],head:'پشت این ابر، آسمان دیگری هست',body:'این روزها شاید چیزی بیشتر از آنچه نشان می‌دهی خسته‌ات کرده باشد. فال می‌گوید این حال ماندنی نیست؛ اما سبک شدنش از یک گفت‌وگوی صادقانه یا کنار گذاشتن دلخوری قدیمی شروع می‌شود. خودت را در سکوت زندانی نکن.'},
+  {keys:['بخت','دولت','اقبال','شاه','گنج'],head:'شانس، درِ خانه‌ات را آرام می‌زند',body:'فرصتی نزدیک توست، اما ممکن است در ظاهر خیلی معمولی باشد. چیزی را که کوچک می‌شماری دست‌کم نگیر؛ شاید همان، شروع یک اتفاق خوب باشد. باهوش باش و قبل از جواب دادن، خوب همه‌چیز را بسنج.'},
+  {keys:['راز','رند','زاهد','پند','خرد'],head:'همهٔ حرف‌ها آن چیزی نیست که می‌شنوی',body:'یک ماجرا رویِ آشکار و رویِ پنهان دارد. به ظاهر حرف‌ها اکتفا نکن و زود دربارهٔ کسی قضاوت نکن. جواب پرسشت احتمالاً در رفتار آدم‌هاست، نه در وعده‌هایشان. کمی دقیق‌تر نگاه کن؛ نشانه را خودت پیدا می‌کنی.'},
+  {keys:['بهار','گل','بلبل','نسیم','چمن'],head:'فصل تازه‌ای نزدیک است',body:'بعد از یک دورهٔ سکون، حال‌وهوای تازه‌ای می‌رسد. ممکن است یک خبر خوش، آشتی یا شروعی تازه باشد. در را به روی اتفاق‌های خوب نبند؛ فقط برای نگه داشتنشان، سهم خودت را هم انجام بده.'}
+ ];
+ let found=themes.find(t=>t.keys.some(k=>text.includes(k)));
+ const general=[
+  {head:'جواب، همان‌جاست که کمتر نگاه می‌کنی',body:'دنبال یک نشانه می‌گردی، اما شاید جواب از راهی برسد که اصلاً انتظارش را نداری. این فال می‌گوید عجله نکن و به اولین چیزی که می‌شنوی دل نبند؛ یک جزئیات کوچک، حقیقت ماجرا را روشن می‌کند.'},
+  {head:'یک در بسته، یک پنجرهٔ باز',body:'اگر راهی آن‌طور که می‌خواستی پیش نرفت، فکر نکن همه‌چیز تمام شده. شاید قرار است از مسیر دیگری به خواسته‌ات برسی. چیزی را رها کن که فقط خسته‌ات می‌کند و حواست را به فرصت تازه بده.'},
+  {head:'نشانه را می‌بینی، اگر حواست جمع باشد',body:'اتفاقی ساده یا حرفی کوتاه می‌تواند سرنخِ خواسته‌ات باشد. فال می‌گوید نه زیادی امیدوار شو و نه زود ناامید؛ آرام جلو برو و تصمیم را با چشم باز بگیر.'}
+ ];
+ const chosen=found||general[number%general.length];
+ return '«'+chosen.head+'»\n\n'+chosen.body+'\n\nحرف آخر فال: نیتت را دنبال کن، اما برای رسیدن به آن عجله و اصرار بی‌جا نداشته باش.';
+}
+async function getFortune(){ $('error').textContent='';setLoading(true);try{await loadPoems();const p=pickPoem();const poemNumber=poems.findIndex(x=>x.Id===p.Id)+1;const response=await fetch(BASE+'poets/hafez/ghazal/'+p.FullUrl.split('/').pop()+'.json');if(!response.ok)throw new Error('متن غزل دریافت نشد');const poem=await response.json();const verses=poem.Verses||[];if(!verses.length)throw new Error('این غزل متن قابل نمایش ندارد');let html='';for(let i=0;i<verses.length;i+=2){html+='<div class="couplet"><span class="misra">'+clean(verses[i]?.Text)+'</span><span class="misra">'+clean(verses[i+1]?.Text||'')+'</span></div>'+(i+2<verses.length?'<div class="divider"></div>':'')}
+ $('poemTitle').textContent=poem.Title||p.Title;const book=$('verses').parentElement;book.style.animation='none';void book.offsetWidth;book.style.animation='';$('verses').innerHTML=html;const meaning=createMysticReading(poemNumber,poem,verses); $('meaningText').textContent=meaning;lastFortune={title:poem.Title||p.Title,verses:verses.map(v=>v.Text).join('\n'),meaning};$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'start'});localStorage.setItem('yalda_last_fortune',JSON.stringify(lastFortune));}catch(e){$('error').textContent='برای دریافت غزل به اینترنت نیاز است. اتصال را بررسی کن و دوباره بزن. ('+e.message+')'}finally{setLoading(false)}}
+async function shareFortune(){if(!lastFortune)return;const text='🍉 فال حافظ شب یلدا\n'+lastFortune.title+'\n\n'+lastFortune.verses+'\n\n🌟 برداشت فال:\n'+lastFortune.meaning+'\n\nفال حافظ';try{if(navigator.share)await navigator.share({title:'فال حافظ شب یلدا',text});else{await navigator.clipboard.writeText(text);alert('متن فال کپی شد.')}}catch(e){}}
+(function restore(){try{const x=JSON.parse(localStorage.getItem('yalda_last_fortune')||'null');if(x){lastFortune=x;$('poemTitle').textContent=x.title;$('verses').textContent=x.verses;$('meaningText').textContent=x.meaning;$('result').style.display='block'}}catch(e){}})();
+</script></body></html>
